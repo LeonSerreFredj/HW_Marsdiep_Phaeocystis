@@ -21,8 +21,9 @@ max_mod <- data.frame(year=numeric(),max_DOY=numeric())
 
 i=0
 all_years <- unique(year(tab_phae_tot_HW$merge_date))
+all_years <- all_years[-which(is.na(all_years))]
 
-#for(a_year in all_years[-35]){
+
 for(a_year in all_years){
   i = i+1
   print(a_year)
@@ -111,17 +112,14 @@ bloom_data$diff_timing <- bloom_data$date_x - bloom_data$date_y
 
 
 # Figure ----
-pdf(file = here('output','Figure_4.pdf'),
-    width = 10, 
-    height = 5) 
+pdf(here('output',"Figure_4.pdf"),width = 10,height = 5)
 
 
 # cutting he max mod to be able to separate period 
 colnames(max_mod) <- c("year","max_DOY")
-
-x11(width = 10,height = 5)
 par(mfrow=c(1,2))
 
+# first part of plot
 plot(max_mod,col="white",
      xlab="years",
      ylab="Day of occurance of maximun p. globosa ")
@@ -148,11 +146,7 @@ legend(2010, 265, legend=c("1995 - 2009", "2010 - 2022"),
        col=c("orange", "red"),text.col=c("orange", "red"),
        box.lty=0, pch=16, cex=1)
 
-
-bloom_data <- bloom_data[-13,]
-bloom_data$color_bg <- c(rep("orange",15),rep("red",12))
-
-
+# second part of plot
 plot(bloom_data$year,
      bloom_data$date_y,
      pch=21,col='black',bg=bloom_data$color_bg ,

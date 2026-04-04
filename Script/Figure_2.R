@@ -1,47 +1,30 @@
-# Script for Figure 3 
+# Name              : Library
+# Type              : Analysis
+# Input             : tab_phae
+# Output            : Figure 2
+# Goal              : Time series of morphotype
+# Author            : Leon Serre-Fredj
+# R version         : 4.4.1
+# Last modification : 01/04/2026
+#______________________________________________________________________________________________
 
 # Ratio analysis  ----
 
+# Put a NA when concentration of colony or solitary are equal to zero 
+# to avoid too much influence from 0 
 tab_phae$ratio_colony[which(tab_phae$tab_phae.concentration.x==0)] <- NA 
 tab_phae$ratio_colony[which(tab_phae$tab_phae.concentration.y==0)] <- NA 
 
 Sum = FSA::Summarize(tab_phae.ratio_colony ~ tab_phae.year, data=tab_phae)
 Sum$se = Sum$sd / sqrt(Sum$n)
 
-
-# mod with yearly mean
-summary(lm(Sum$mean ~ Sum$tab_phae.year))
-# mod without yearly mean
-summary(lm(tab_phae$tab_phae.ratio_colony ~ tab_phae$tab_phae.Date_formated))
-
-# # Figure ----
-# x11()
-# Figure_3 <- ggplot(data = Sum,aes(tab_phae.year,mean))+
-#   geom_point()+ geom_line()+
-#   geom_errorbar(aes(ymin=mean-sd, ymax=mean+sd),
-#                 position=position_dodge(0.05))+
-#   geom_smooth(method='lm', formula= y~x,col='red',se=FALSE)+
-#   geom_abline()+
-#   labs(x = "Year",y='Colony proportion (%)')+
-#   theme_classic(base_size = 22)
-# 
-# Figure_3
-# 
-# # save
-# ggsave(filename = here('output','Figure_3.png'),
-#        device='png',
-#        plot=Figure_3)
-
-
-
+# Separation depending on the expert counting
 Sum_1 <- Sum[which(Sum$tab_phae.year < 2010),]
 Sum_2 <- Sum[which(Sum$tab_phae.year >= 2010),]
 
 
 # Figure ----
-x11()
-
-Figure_3 <- ggplot(data = Sum_1,aes(tab_phae.year,mean))+
+Figure_2 <- ggplot(data = Sum_1,aes(tab_phae.year,mean))+
   geom_point()+ geom_line()+
   geom_errorbar(aes(ymin=mean-sd, ymax=mean+sd),
                 position=position_dodge(0.05))+
@@ -59,12 +42,8 @@ Figure_3 <- ggplot(data = Sum_1,aes(tab_phae.year,mean))+
              linetype=2) +
   theme_classic(base_size = 18)
 
-Figure_3
-
-
-
 
 # save
-ggsave(filename = here('output','Figure_3_V2.png'),
-       device='png',
-       plot=Figure_3)
+ggsave(filename = here('output','Figure_2.pdf'),
+       device='pdf',
+       plot=Figure_2)

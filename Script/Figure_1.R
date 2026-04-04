@@ -9,16 +9,19 @@
 #______________________________________________________________________________________________
 
 # concentration are modelled by R and then the figure is redrawed
-# time series model ----
-m_phaeo_TS <- gam(tab_phae.tot_cell ~ s(DOY,k=5,bs='cc') + s(year(tab_phae_tot_HW$merge_date),k=5,bs='tp'),
-                  family_model = Gamma(link = "log"), # law for the model
+
+# Time series model ----
+m_phaeo_TS <- gam(tab_phae.tot_cell ~ s(DOY,k=5,bs='cc') + #seasonal cycle
+                    s(year(tab_phae_tot_HW$merge_date),k=5,bs='tp'), #long term
+                  family_model = Gamma(link = "log"),
                   data=tab_phae_tot_HW,method = 'REML')
 
 df_extract <- extract_gam_plot_multi(model = m_phaeo_TS,n = 2)
 
 
-# *Figure ----
-x11()
+# Figure 1 ----
+pdf(here('output',"Figure_1.pdf"))
+
 plot(df_extract[[2]]$x,df_extract[[2]]$y,col='white',ylim=c(-8000,5800),xaxs="i",
      bty = "L",xlab='Years',ylab='Partial effect')
 
@@ -28,6 +31,4 @@ polygon(x = c(df_extract[[2]]$x,rev(df_extract[[2]]$x)),
 lines(df_extract[[2]]$x,df_extract[[2]]$y,lwd=2)
 abline(v=c(1995,2009),lwd=2,lty=2)
 
-# save figure 
-dev.copy(png,filename=here('output',"Figure_1.png"))
 dev.off()

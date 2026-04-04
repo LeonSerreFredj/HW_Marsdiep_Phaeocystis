@@ -1,12 +1,20 @@
-  # Multiparameter GAM -----
+# Name              : Multivariate_GAM
+# Type              : Analysis
+# Input             : tab_phae_tot_HW_2
+# Output            : Multivariate table
+# Goal              : Multivariate GAM analysis for Table
+# Author            : Leon Serre-Fredj
+# R version         : 4.4.1
+# Last modification : 01/04/2026
+#______________________________________________________________________________________________
 
-colnames(tab_phae_tot_HW_2)
+
+# precalculation
 tab_phae_tot_HW_2$K_light <- 1.7/tab_phae_tot_HW_2$SecchiDepth
-
 tab_phae_tot_HW_2$isbefore <- year(tab_phae_tot_HW_2$merge_date) < 2001
 tab_phae_tot_HW_2$isbefore <- as.factor(tab_phae_tot_HW_2$isbefore)
 
-# list of vector
+# list of different parameter
 para_vec = c('T','S','K_light','mean_ins','NO3','PO4','Si')
 
 # build a list of possible combination of parameter
@@ -16,7 +24,7 @@ para_combi <- unlist(lapply(1:length(para_vec),    # Get all combinations
                             simplify = FALSE), 
                      recursive = FALSE)
 
-# basic spline with k=5
+# basic spline function to write the expression with k=5
 s5 <- function(x){
   paste0('s(',x,',isbefore,bs=\'fs\',k=5)')
 }

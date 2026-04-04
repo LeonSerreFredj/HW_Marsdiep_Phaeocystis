@@ -21,7 +21,7 @@ source('Common_function.R')
 source('Data_load.R')
 
 
-# Figure ----
+# Figures ----
 setwd(here('Script'))
 
 # Figure 1 : Long term GAM model of total Pglobosa
@@ -37,9 +37,12 @@ source('Figure_4.R')
 source('Figure_5.R')
 
 
-# Table ----
+# Tables ----
 
-# Table multi parameter Gam 
+# Table Univariate GAM 
+source("Univariate_GAM.R")
+
+# Table multi parameter GAM 
 source("Multiparameter_GAM.R")
 
 
